@@ -1,0 +1,17 @@
+id,nome,custo,beneficio,tipo,equipamento,grupo
+terre,Earth,149598023,6371,base,0,0
+lune,Moon,384400,1737,lua,15,0
+phobos,Phobos,9378,11.1,lua,10,1
+deimos,Deimos,23459,6.2,lua,10,1
+mars,Mars,227939200,3389.5,planeta,40,0
+jupiter,Jupiter,778340821,69911,gasoso,80,0
+mercure,Mercury,57909050,2439.4,planeta,40,0
+saturne,Saturne,1426666422,58232,gasoso,80,0
+venus,Venus,108208475,6051.8,planeta,40,0
+kerberos,Kerberos,57783,25,lua,10,3
+neptune,Neptune,4498396441,24622,gasoso,80,2
+uranus,Uranus,2870658186,25362,gasoso,80,2
+vanth,Vanth,9000,434,lua,10,3
+pluton,Pluto,5906440628,1188.3,anao,25,0
+ceres,1Ceres,414010000,476.2,anao,25,0
+eris,136199Eris,10180122852,1163,anao,25,0

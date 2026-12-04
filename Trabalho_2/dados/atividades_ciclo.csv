@@ -1,0 +1,14 @@
+antes,depois
+construir_foguete,testar_motor
+testar_motor,lancamento
+definir_trajetoria,lancamento
+treinar_tripulacao,lancamento
+lancamento,transito_marte
+transito_marte,orbitar_marte
+orbitar_marte,pousar_phobos
+orbitar_marte,pousar_deimos
+pousar_phobos,coletar_amostras
+pousar_deimos,coletar_amostras
+coletar_amostras,retorno_terra
+coletar_amostras,definir_trajetoria
+retorno_terra,construir_foguete
