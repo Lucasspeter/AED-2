@@ -150,7 +150,7 @@ O pior caso O(n) de **uma** inserção ocorre quando o fator de carga ultrapassa
 - **Alternativas:** cada destino da Hash, exceto a base.
 - **Custos:**
   - *Combustível* = custo do menor percurso (Dijkstra) da Terra até o destino na rede, arredondado para cima em unidades de 10 Mkm.
-  - *Equipamento* = tonelagem por tipo de corpo: lua 10–15, planeta rochoso 40, gigante gasoso 80, anão 25 (definida pelo grupo, coluna `equipamento` do CSV).
+  - *Equipamento* = tonelagem por tipo de corpo: lua 10–15, planeta rochoso 40, gigante gasoso 80, anão 25 (coluna `equipamento` do CSV). 
 - **Benefício:** raio médio (mesmo critério da T1).
 - **Restrições:** orçamento de cada recurso + exclusão mútua: Fobos × Deimos (grupo 1, mesmo orbitador), Urano × Netuno (grupo 2, mesma janela de lançamento), Vanth × Kerberos (grupo 3, mesmo módulo de pouso).
 - **Objetivo:** maximizar o benefício total.
@@ -186,7 +186,7 @@ No cenário (600, 250) o guloso gasta 80 t com Vênus, Lua e Ceres (alta razão 
 - **Vértices:** os 16 corpos (mesmo `id` da Hash). **Arestas:** enlaces de transporte/comunicação, dirigidos; `bidirecional = 1` gera duas arestas. A rede é lida de `rotas.csv`; o **enlace Plutão → Éris é só de ida** (não há infraestrutura de retorno).
 - **Custo da aresta** (Mkm equivalentes) = |Δ distância orbital| + **taxa fixa de escala de 30** (frenagem/inserção orbital). Entre planetas usa-se a diferença dos semieixos ao Sol; entre corpo e lua, a distância da lua ao corpo. A taxa faz com que menos escalas compense.
 - **Capacidade** (toneladas por janela) = `min(1000, round(2000 / (1 + custo/50)))`: decresce com a distância.
-- Os valores foram definidos pelo grupo (permitido pelo enunciado) e estão gravados no CSV.
+- Os valores estão gravados no CSV.
 
 ### 5.2 Funcionalidades
 
@@ -251,14 +251,14 @@ Como a análise contribui para a missão: o **número de ciclos independentes** 
 
 ## 8. Parte 1: Estrutura Base e Estratégia Gulosa (Consolidado)
 
-A base do sistema foi construída na primeira etapa utilizando uma **Tabela Hash** com encadeamento separado (função *djb2*), instrumentada para rastrear em tempo real o número exato de colisões e o fator de carga, além de operações de consulta direta por ID, pesquisa por nome, filtragem por benefício mínimo e relatório de extremos logísticos[cite: 12, 13].
+A base do sistema foi construída na primeira etapa utilizando uma **Tabela Hash** com encadeamento separado (função *djb2*), instrumentada para rastrear em tempo real o número exato de colisões e o fator de carga, além de operações de consulta direta por ID, pesquisa por nome, filtragem por benefício mínimo e relatório de extremos logísticos.
 
 Para o planejamento inicial de missões, implementou-se um **Algoritmo Guloso (Opção A)** que recebe um limite de recursos (orçamento/combustível) e ordena os destinos de forma decrescente pela razão de eficiência:
 
 $$\text{Razão} = \frac{\text{Benefício}}{\text{Custo}} = \frac{\text{Raio Médio}}{\text{Distância Orbital}}$$
 
 * **Raio Médio (`meanRadius` — Benefício):** Quanto maior o corpo celeste, maior é a sua área de superfície disponível para exploração científica e maior a probabilidade de concentrar recursos minerais e geológicos de alto valor para a agência.
-* **Distância Orbital (`semimajorAxis` — Custo):** Representa o raio médio da órbita. Quanto maior essa distância, maior o percurso necessário, exigindo maior tempo de trânsito, consumo de combustível/propulsão e elevando o custo logístico da operação[cite: 12].
+* **Distância Orbital (`semimajorAxis` — Custo):** Representa o raio médio da órbita. Quanto maior essa distância, maior o percurso necessário, exigindo maior tempo de trânsito, consumo de combustível/propulsão e elevando o custo logístico da operação.
 
 **Limitação da Estratégia Gulosa:** Por adotar uma escolha estritamente local ("Greedy Choice") em um problema discreto (*Mochila 0/1*), o algoritmo pode falhar em atingir o ótimo global. Quando o orçamento residual após escolher um destino muito eficiente (porém pequeno) não basta para incluir um alvo massivo de alto retorno (como Júpiter ou Urano), o algoritmo preenche o restante do orçamento com destinos menores de baixo rendimento. É exatamente essa limitação combinatória que a **Programação Dinâmica da Parte 2** (Seção 4) supera.
 
